@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumiere Dental Studio | Modern Dental Care & Smiles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f9f9;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes orbDriftA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(26px, 20px) scale(1.07); }
+    }
+    @keyframes orbDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-22px, -16px) scale(1.05); }
+    }
+    .ambient-orb-a { animation: orbDriftA 14s ease-in-out infinite; }
+    .ambient-orb-b { animation: orbDriftB 17s ease-in-out infinite; }
+
+    @keyframes viewGlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.988);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    .view-enter {
+      animation: viewGlideIn 0.42s var(--ease-apple) forwards;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.6s var(--ease-apple),
+        transform 0.65s var(--ease-apple);
+      transition-delay: var(--stagger, 0ms);
+      will-change: transform, opacity;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card-clinic {
+      position: relative;
+      transition:
+        transform 0.35s var(--ease-spring),
+        box-shadow 0.35s var(--ease-apple),
+        border-color 0.25s ease;
+    }
+    .card-clinic:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 20px 36px -14px rgba(15, 118, 110, 0.22), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+      border-color: rgba(20, 184, 166, 0.85);
+    }
+    .card-clinic:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .img-zoom {
+      transition: transform 0.65s var(--ease-apple);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.06);
+    }
+
+    .spotlight-sheen {
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.14) 48%,
+        transparent 72%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.85s var(--ease-apple);
+      pointer-events: none;
+    }
+    #spotlight-box:hover .spotlight-sheen {
+      transform: translateX(120%);
+    }
+
+    @keyframes popPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .pop-anim {
+      animation: popPulse 0.32s var(--ease-spring);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb-a, .ambient-orb-b, .view-enter, .reveal-item, .spotlight-sheen, .pop-anim {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-28 selection:bg-teal-200 selection:text-slate-900 relative">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="ambient-orb-a absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-300/20 blur-3xl"></div>
+    <div class="ambient-orb-b absolute top-40 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyan-300/20 blur-3xl"></div>
+    <div class="ambient-orb-a absolute bottom-20 left-1/3 w-80 h-80 rounded-full bg-emerald-200/20 blur-3xl"></div>
+  </div>
+
+  <!-- Top Scroll Progress Beam -->
+  <div class="fixed top-0 inset-x-0 z-50 h-1 bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-teal-600 via-cyan-500 to-emerald-500 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-teal-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group flex-shrink-0">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-700 via-teal-600 to-cyan-700 text-white font-extrabold flex items-center justify-center text-xl shadow-md group-hover:scale-105 group-hover:-rotate-3 transition duration-300">L</span>
+        <div>
+          <span id="nav-biz-name" class="font-extrabold text-slate-900 text-base sm:text-lg block leading-none tracking-tight">Lumiere Dental</span>
+          <span class="text-[11px] text-teal-700 font-bold">Dental Studio & Implant Care</span>
+        </div>
+      </button>
+
+      <!-- Desktop Page Tabs -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-teal-50/90 p-1.5 rounded-2xl border border-teal-200/80 text-sm font-bold">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-tab px-4 py-2 rounded-xl transition duration-200">Home</button>
+        <button type="button" data-tab="menu" onclick="switchTab('menu')" class="nav-tab px-4 py-2 rounded-xl transition duration-200">Treatments</button>
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-tab px-4 py-2 rounded-xl transition duration-200">About</button>
+        <button type="button" data-tab="updates" onclick="switchTab('updates')" class="nav-tab px-4 py-2 rounded-xl transition duration-200">Updates</button>
+        <button type="button" data-tab="team" onclick="switchTab('team')" class="nav-tab px-4 py-2 rounded-xl transition duration-200">Doctors</button>
+        <button type="button" data-tab="location" onclick="switchTab('location')" class="nav-tab px-4 py-2 rounded-xl transition duration-200">Location</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a id="top-review-btn" href="https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-50 to-cyan-50 text-teal-950 border border-teal-300 px-3.5 py-2.5 rounded-xl hover:from-teal-100 hover:to-cyan-100 active:scale-95 transition">
+          ⭐ Leave a Review
+        </a>
+        <button id="mobile-menu-btn" class="lg:hidden px-3.5 py-2.5 rounded-xl border border-teal-200 bg-teal-50 text-slate-800 font-bold text-sm flex items-center gap-1.5 active:scale-95 transition" aria-label="Toggle Menu">
+          <span>Pages</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Dropdown Page Tabs -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-teal-100 px-4 py-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm font-bold">
+      <button type="button" data-tab="home" onclick="switchTab('home', true)" class="mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition">🏠 Home</button>
+      <button type="button" data-tab="menu" onclick="switchTab('menu', true)" class="mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition">🦷 Treatments</button>
+      <button type="button" data-tab="about" onclick="switchTab('about', true)" class="mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition">✨ About Us</button>
+      <button type="button" data-tab="updates" onclick="switchTab('updates', true)" class="mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition">📸 Updates</button>
+      <button type="button" data-tab="team" onclick="switchTab('team', true)" class="mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition">🩺 Doctors</button>
+      <button type="button" data-tab="location" onclick="switchTab('location', true)" class="mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition">📍 Location</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="min-h-[65vh]">
+
+    <!-- HOME VIEW: Spotlight + Treatments + About + Location -->
+    <div id="view-home" class="page-view max-w-5xl mx-auto px-4 pt-6 pb-8 space-y-12">
+
+      <section id="home-spotlight" class="reveal-item">
+        <div class="flex items-center justify-between mb-3.5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-gradient-to-r from-teal-100 to-cyan-100 border border-teal-200/80 px-3 py-1 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-teal-600 animate-ping"></span>
+              Care Packages
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Featured Dental Offers</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="prev-slide" class="w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-base font-bold hover:bg-teal-700 hover:text-white active:scale-90 transition" aria-label="Previous Offer">
+              &#8592;
+            </button>
+            <button type="button" id="next-slide" class="w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-base font-bold hover:bg-teal-700 hover:text-white active:scale-90 transition" aria-label="Next Offer">
+              &#8594;
+            </button>
+          </div>
+        </div>
+
+        <div id="spotlight-box" class="relative overflow-hidden rounded-3xl shadow-xl bg-slate-950 text-white border border-teal-400/25 group transition-transform duration-300 ease-out">
+          <div class="spotlight-sheen absolute inset-0 z-20"></div>
+          <div id="spotlight-track" class="flex transition-transform duration-500 ease-out"></div>
+          <div id="spotlight-dots" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex gap-2 z-20"></div>
+        </div>
+      </section>
+
+      <section id="home-menu-host"></section>
+      <section id="home-about-host"></section>
+      <section id="home-location-host"></section>
+
+    </div>
+
+    <!-- DEDICATED SUB-VIEWS -->
+    <section id="view-menu" class="page-view hidden max-w-5xl mx-auto px-4 py-8">
+      <div id="tab-menu-host"></div>
+    </section>
+
+    <section id="view-about" class="page-view hidden max-w-5xl mx-auto px-4 py-8">
+      <div id="tab-about-host"></div>
+    </section>
+
+    <section id="view-updates" class="page-view hidden max-w-5xl mx-auto px-4 py-8">
+      <div class="mb-5 reveal-item">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">Hygiene, Tips & Announcements</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Clinic Updates & Care Feed</h2>
+        <p class="text-sm text-slate-500">Oral care advice, sterilization standards, and clinic schedule updates.</p>
+      </div>
+      <div id="feed-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="view-team" class="page-view hidden max-w-5xl mx-auto px-4 py-8">
+      <div class="mb-5 reveal-item">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900 bg-teal-100 px-3 py-1 rounded-full">Clinical Specialists</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Meet Our Doctors</h2>
+      </div>
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="view-location" class="page-view hidden max-w-5xl mx-auto px-4 py-8">
+      <div id="tab-location-host"></div>
+    </section>
+
+  </main>
+
+  <!-- SHARED MODULE TEMPLATES -->
+  <div id="shared-templates" class="hidden">
+
+    <!-- Treatments / Services Module -->
+    <div id="module-menu" class="reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900 bg-teal-100 px-3 py-1 rounded-full">Book via WhatsApp · Transparent Rates</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Treatments & Estimated Fees</h2>
+          <p class="text-sm text-slate-500">Use <strong>+</strong> and <strong>-</strong> to select treatments or consultations and send a booking request on WhatsApp.</p>
+        </div>
+        <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- About Module -->
+    <div id="module-about" class="reveal-item">
+      <div class="bg-gradient-to-br from-white/95 via-teal-50/50 to-cyan-50/40 backdrop-blur rounded-3xl border border-teal-200/80 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">About Our Clinic</span>
+        <h2 id="about-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 mb-3 tracking-tight">Gentle, Modern Dentistry Built Around Comfort</h2>
+        <p id="about-text" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          At Lumiere Dental Studio, we combine calm patient care with digital diagnostics, painless local anesthesia, and hospital-grade sterilization. Whether you are visiting for a routine checkup, teeth whitening, root canal therapy, or aligners, we explain every step clearly before starting.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="bg-white/90 border border-teal-200/70 rounded-2xl p-3.5 card-clinic reveal-item" style="--stagger: 0ms">
+            <div class="text-2xl mb-1">🩺</div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900">Digital Diagnostics</div>
+            <div class="text-[11px] text-slate-500">Low-Dose X-Rays</div>
+          </div>
+          <div class="bg-white/90 border border-teal-200/70 rounded-2xl p-3.5 card-clinic reveal-item" style="--stagger: 80ms">
+            <div class="text-2xl mb-1">🧼</div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900">4-Step Sterilization</div>
+            <div class="text-[11px] text-slate-500">Class-B Autoclave</div>
+          </div>
+          <div class="bg-white/90 border border-teal-200/70 rounded-2xl p-3.5 card-clinic reveal-item" style="--stagger: 160ms">
+            <div class="text-2xl mb-1">🌿</div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900">Comfort-First Care</div>
+            <div class="text-[11px] text-slate-500">Topical Numbing</div>
+          </div>
+          <div class="bg-white/90 border border-teal-200/70 rounded-2xl p-3.5 card-clinic reveal-item" style="--stagger: 240ms">
+            <div class="text-2xl mb-1">📅</div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900">Evening & Sat Slots</div>
+            <div class="text-[11px] text-slate-500">Easy WhatsApp Booking</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location & Review Module -->
+    <div id="module-location" class="reveal-item">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white/95 backdrop-blur rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between card-clinic">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900 bg-teal-100 px-3 py-1 rounded-full">Visit The Clinic</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-2 mb-4 tracking-tight">Timings & Location</h2>
+
+            <div class="space-y-3 text-sm text-slate-700 mb-6">
+              <p><strong>📍 Address:</strong> <span id="biz-address">2nd Floor, Serenity Arcade, Main Avenue</span></p>
+              <p><strong>⏰ Clinic Hours:</strong> <span id="biz-hours">Mon – Sat: 9:30 AM – 8:00 PM</span></p>
+              <p><strong>📞 Phone / WhatsApp:</strong> <a id="biz-phone-link" href="tel:+919876543210" class="text-teal-800 font-bold underline hover:text-cyan-700">+91 98765 43210</a></p>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-teal-50 to-cyan-50 border border-teal-200 rounded-2xl p-4">
+            <div class="font-extrabold text-slate-900 text-sm mb-1">Had a smooth visit with us?</div>
+            <p class="text-xs text-slate-600 mb-3">Share your experience on Google to help nearby families find trusted dental care.</p>
+            <a id="main-review-btn" href="https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review" target="_blank" rel="noopener noreferrer"
+               class="block w-full text-center bg-gradient-to-r from-slate-900 to-slate-800 hover:from-teal-700 hover:to-cyan-700 text-white font-bold text-sm py-3 rounded-xl active:scale-95 transition">
+              ⭐ Leave a Google Review
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white/95 backdrop-blur rounded-3xl border border-slate-200 overflow-hidden shadow-sm min-h-[280px] card-clinic">
+          <iframe
+            id="map-iframe"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.0734864072947!2d76.3519!3d10.0159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080c6b5d8c8b6d%3A0x8f8a4b0b0b0b0b0b!2sKochi%2C%20Kerala!5e0!3m2!1sen!2sin!4v1700000000000"
+            class="w-full h-full min-h-[300px] border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-300 mt-10 border-t border-teal-900/40 reveal-item">
+    <div class="max-w-5xl mx-auto px-4 py-10">
+      <div class="flex flex-col sm:flex-row justify-between gap-6 pb-8 border-b border-slate-800/90">
+        <div class="max-w-md">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 text-white font-extrabold flex items-center justify-center">L</span>
+            <span class="font-extrabold text-white text-lg">Lumiere Dental Studio</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Preventive dentistry, cosmetic smile care, root canals, and implants in a calm, hygienic setting. Book appointments directly via WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex gap-8 text-xs sm:text-sm">
+          <div class="space-y-2">
+            <div class="font-bold text-white uppercase tracking-wider text-xs">Explore</div>
+            <button type="button" onclick="switchTab('home')" class="block hover:text-teal-400 transition">Home</button>
+            <button type="button" onclick="switchTab('menu')" class="block hover:text-teal-400 transition">Treatments</button>
+            <button type="button" onclick="switchTab('updates')" class="block hover:text-teal-400 transition">Clinic Updates</button>
+            <button type="button" onclick="switchTab('team')" class="block hover:text-teal-400 transition">Our Doctors</button>
+          </div>
+          <div class="space-y-2">
+            <div class="font-bold text-white uppercase tracking-wider text-xs">Connect</div>
+            <a id="footer-wa-link" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="block hover:text-teal-400 transition">WhatsApp Booking</a>
+            <a id="footer-review-link" href="https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review" target="_blank" rel="noopener noreferrer" class="block hover:text-teal-400 transition">Google Reviews</a>
+            <button type="button" onclick="switchTab('location')" class="block hover:text-teal-400 transition">Clinic Map</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 Lumiere Dental Studio. All rights reserved.</p>
+        <p>Estimated fees shown; final plan confirmed after clinical exam.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM WHATSAPP BOOKING BAR -->
+  <div id="order-bar" class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-xl border-t border-teal-200 shadow-2xl px-4 py-3 transform translate-y-full transition-transform duration-300 ease-out">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-slate-500 font-semibold"><span id="cart-count" class="inline-block font-extrabold text-slate-700">0</span> treatments selected</div>
+        <div class="text-base sm:text-lg font-extrabold text-slate-900">Est. Total: ₹<span id="cart-total" class="inline-block">0</span></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="clear-cart-btn" class="text-xs font-bold text-slate-500 hover:text-red-600 px-2.5 py-2 rounded-lg transition">Clear</button>
+        <button type="button" id="whatsapp-order-btn" class="bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 disabled:from-slate-300 disabled:to-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-sm px-5 py-3 rounded-xl shadow-md flex items-center gap-2 active:scale-95 transition">
+          <span id="whatsapp-btn-label">Book on WhatsApp</span>
+          <span id="whatsapp-btn-arrow">&#8594;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING OWNER DEMO BUTTON -->
+  <button type="button" id="owner-demo-btn" class="fixed bottom-20 right-4 z-40 bg-gradient-to-r from-slate-900 to-teal-950 text-white text-xs font-bold px-4 py-3 rounded-full shadow-lg border border-teal-400/35 hover:from-teal-700 hover:to-cyan-700 active:scale-95 transition">
+    🛠️ Clinic Sheet Demo
+  </button>
+
+  <!-- OWNER DEMO MODAL -->
+  <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl view-enter">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-lg text-slate-900">Clinic Live Edit Demo</h3>
+        <button type="button" id="close-modal-btn" class="text-slate-400 hover:text-slate-800 font-bold text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">
+        In production, the clinic updates their <strong>Google Sheet</strong>. Test adding a treatment below to preview how it updates live:
+      </p>
+      <div class="space-y-3">
+        <input id="demo-item-name" type="text" placeholder="New Service (e.g. Pediatric Fluoride Varnish)" class="w-full border border-slate-300 focus:border-teal-600 focus:outline-none rounded-xl px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="demo-item-price" type="number" min="1" step="1" placeholder="Fee (e.g. 900)" class="w-full border border-slate-300 focus:border-teal-600 focus:outline-none rounded-xl px-3 py-2 text-sm" />
+          <input id="demo-item-cat" type="text" value="Preventive Care" class="w-full border border-slate-300 focus:border-teal-600 focus:outline-none rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <button type="button" id="demo-add-btn" class="w-full bg-gradient-to-r from-teal-700 to-cyan-700 hover:from-teal-800 hover:to-cyan-800 text-white font-bold text-sm py-2.5 rounded-xl active:scale-95 transition">
+          + Add Treatment Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CLINIC CONFIGURATION
+    // =========================================================================
+    const CLINIC_CONFIG = {
+      businessName: "Lumiere Dental Studio",
+      whatsappNumber: "919876543210",
+      googleReviewUrl: "https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review",
+      address: "2nd Floor, Serenity Arcade, Main Avenue",
+      hours: "Mon – Sat: 9:30 AM – 8:00 PM",
+      orderCooldownSeconds: 5,
+      autoSlideMs: 4500,
+
+      // Publish the 3 tabs from "Lumiere Dental Studio - Website CMS" as CSV and paste links here:
+      spotlightCsvUrl: "",
+      menuCsvUrl: "",
+      feedCsvUrl: "",
+
+      team: [
+        {
+          name: "Dr. Ananya Menon, MDS",
+          role: "Chief Dental Surgeon & Implantologist",
+          bio: "Specializes in painless root canal therapy, aesthetic crowns, and dental implants.",
+          insta: "dr.ananyadental",
+          photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80"
+        },
+        {
+          name: "Dr. Siddharth Varma, MDS",
+          role: "Orthodontist & Aligner Specialist",
+          bio: "Focuses on clear aligners, braces, and jaw alignment for teens and adults.",
+          insta: "dr.siddharthortho",
+          photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80"
+        },
+        {
+          name: "Dr. Neha Thomas, BDS",
+          role: "Preventive & Cosmetic Dentist",
+          bio: "Dedicated to gentle ultrasonic cleanings, teeth whitening, and anxious first-timers.",
+          insta: "dr.nehasmiles",
+          photo: "https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=400&q=80"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. DEFAULT DATA (Matches the Google Sheet CMS structure)
+    // =========================================================================
+    let spotlightData = [
+      {
+        badge: "NEW PATIENT OFFER",
+        title: "Complete Dental Checkup + Ultrasonic Scaling",
+        subtitle: "Digital X-ray consultation, full oral exam & gentle polishing for first-time visitors.",
+        price_tag: "₹999",
+        image_url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        badge: "SMILE MAKEOVER",
+        title: "In-Clinic Teeth Whitening Session",
+        subtitle: "Safe, enamel-friendly brightening treatment for up to 4–6 shades brighter in one visit.",
+        price_tag: "₹4,499",
+        image_url: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        badge: "ORTHODONTICS",
+        title: "Clear Aligners & Braces Consultation",
+        subtitle: "3D scan assessment, bite evaluation & transparent monthly payment options.",
+        price_tag: "₹499 Consult",
+        image_url: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    let menuData = [
+      { id: 1, category: "Preventive Care", name: "Routine Dental Checkup & X-Ray", price: 500, tag: "Popular", description: "Comprehensive oral exam, gum check & digital radiograph." },
+      { id: 2, category: "Preventive Care", name: "Ultrasonic Teeth Cleaning & Polish", price: 1200, tag: "Gentle", description: "Removes plaque and surface stains with minimal sensitivity." },
+      { id: 3, category: "Cosmetic", name: "Chairside Teeth Whitening", price: 4500, tag: "Glow", description: "Single-sitting brightening session with desensitizing gel." },
+      { id: 4, category: "Cosmetic", name: "Composite Tooth Bonding", price: 2200, tag: "Same-Day", description: "Color-matched cosmetic repair for chipped or worn front teeth." },
+      { id: 5, category: "Restorative", name: "Tooth-Colored Composite Filling", price: 1500, tag: "Tooth-Safe", description: "Mercury-free cavity restoration matched to your natural shade." },
+      { id: 6, category: "Restorative", name: "Root Canal Treatment (RCT)", price: 5500, tag: "Painless", description: "Rotary endodontic care with local anesthesia & digital apex tracking." },
+      { id: 7, category: "Ortho & Implants", name: "Dental Implant Consultation & Scan", price: 800, tag: "3D Guided", description: "Detailed bone & crown planning for single or multiple missing teeth." }
+    ];
+
+    let feedData = [
+      {
+        date: "2 days ago",
+        tag: "Clinic Update",
+        caption: "Our sterilization room follows strict 4-step autoclave protocols so every patient walks in with complete peace of mind.",
+        image_url: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        date: "4 days ago",
+        tag: "Patient Tip",
+        caption: "Brushing twice for two minutes with a soft brush and flossing daily prevents most gum issues before they ever start.",
+        image_url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        date: "1 week ago",
+        tag: "Care Note",
+        caption: "Evening and Saturday slots are now open for working professionals and students—book easily via WhatsApp.",
+        image_url: "https://images.unsplash.com/photo-1629909615957-be38d48fbbe6?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    // =========================================================================
+    // 3. GOOGLE SHEET CSV PARSER (Handles commas & quotes inside sentences)
+    // =========================================================================
+    function parseCSVLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        const nextChar = line[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    async function fetchSheetCSV(url) {
+      if (!url) return null;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).map(r => r.trim()).filter(Boolean);
+        if (rows.length < 2) return null;
+
+        const headers = parseCSVLine(rows[0]).map(h => h.replace(/^"|"$/g, "").trim());
+        return rows.slice(1).map((row, idx) => {
+          const cols = parseCSVLine(row);
+          const obj = { id: idx + 100 };
+          headers.forEach((h, i) => {
+            obj[h] = (cols[i] || "").replace(/^"|"$/g, "").trim();
+          });
+          if (obj.price !== undefined) {
+            const cleaned = String(obj.price).replace(/[^0-9.]/g, "");
+            const parsedPrice = Number(cleaned);
+            obj.price = Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 0;
+          }
+          return obj;
+        }).filter(item => item.name || item.title || item.caption);
+      } catch (e) {
+        console.warn("Could not load sheet CSV, using fallback data:", e);
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 4. MOTION ENGINE
+    // =========================================================================
+    let revealObserver = null;
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(".reveal-item");
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          el.classList.add("is-visible");
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById("scroll-progress");
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    function setupSpotlightTilt() {
+      const box = document.getElementById("spotlight-box");
+      if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      box.addEventListener("mousemove", e => {
+        if (window.innerWidth < 768) return;
+        const rect = box.getBoundingClientRect();
+        const xNorm = (e.clientX - rect.left) / rect.width - 0.5;
+        const yNorm = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = xNorm * 4.5;
+        const rotateX = -yNorm * 4.5;
+        box.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.008)`;
+      });
+
+      box.addEventListener("mouseleave", () => {
+        box.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    }
+
+    function triggerPop(el) {
+      if (!el) return;
+      el.classList.remove("pop-anim");
+      void el.offsetWidth;
+      el.classList.add("pop-anim");
+    }
+
+    // =========================================================================
+    // 5. STATE, LAYOUT MOUNTING & RENDER FUNCTIONS
+    // =========================================================================
+    const validTabs = ["home", "menu", "about", "updates", "team", "location"];
+    let activeTab = "home";
+    let currentSlide = 0;
+    let activeCategory = "All";
+    const cart = Object.create(null);
+    let cooldownRemaining = 0;
+    let cooldownTimer = null;
+    let autoSlideTimer = null;
+
+    function mountSharedModules(tabName) {
+      const menuMod = document.getElementById("module-menu");
+      const aboutMod = document.getElementById("module-about");
+      const locMod = document.getElementById("module-location");
+
+      if (tabName === "home") {
+        document.getElementById("home-menu-host").appendChild(menuMod);
+        document.getElementById("home-about-host").appendChild(aboutMod);
+        document.getElementById("home-location-host").appendChild(locMod);
+      } else if (tabName === "menu") {
+        document.getElementById("tab-menu-host").appendChild(menuMod);
+      } else if (tabName === "about") {
+        document.getElementById("tab-about-host").appendChild(aboutMod);
+      } else if (tabName === "location") {
+        document.getElementById("tab-location-host").appendChild(locMod);
+      }
+    }
+
+    function switchTab(tabName, closeMobile = false) {
+      if (!validTabs.includes(tabName)) tabName = "home";
+      activeTab = tabName;
+      mountSharedModules(tabName);
+
+      document.querySelectorAll(".page-view").forEach(view => {
+        const isTarget = view.id === `view-${tabName}`;
+        view.classList.toggle("hidden", !isTarget);
+        view.classList.remove("view-enter");
+        if (isTarget) {
+          void view.offsetWidth;
+          view.classList.add("view-enter");
+        }
+      });
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-tab px-4 py-2 rounded-xl transition duration-200 ${
+          active
+            ? "bg-gradient-to-r from-teal-700 to-cyan-700 text-white shadow-sm"
+            : "text-slate-700 hover:text-teal-800 hover:bg-white"
+        }`;
+      });
+
+      document.querySelectorAll(".mobile-nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `mobile-nav-tab text-left px-3.5 py-2.5 rounded-xl transition duration-200 ${
+          active
+            ? "bg-gradient-to-r from-teal-700 to-cyan-700 text-white shadow-sm"
+            : "bg-teal-50/80 text-slate-800 hover:bg-teal-100"
+        }`;
+      });
+
+      if (closeMobile) {
+        document.getElementById("mobile-nav").classList.add("hidden");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        setupScrollReveal();
+        updateScrollProgress();
+      }, 60);
+    }
+
+    function renderSpotlight() {
+      const track = document.getElementById("spotlight-track");
+      const dots = document.getElementById("spotlight-dots");
+      if (!spotlightData.length) return;
+
+      if (currentSlide >= spotlightData.length) currentSlide = 0;
+
+      track.innerHTML = spotlightData.map(slide => `
+        <div class="w-full flex-shrink-0 relative min-h-[260px] sm:min-h-[340px] flex items-end p-6 sm:p-10">
+          <img src="${slide.image_url}" alt="${slide.title}" class="img-zoom absolute inset-0 w-full h-full object-cover opacity-55" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/55 to-transparent"></div>
+          <div class="relative z-10 max-w-xl">
+            <span class="inline-block bg-gradient-to-r from-teal-600 to-cyan-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2 shadow-sm">${slide.badge}</span>
+            <h2 class="text-xl sm:text-3xl font-extrabold leading-tight mb-2">${slide.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-200 mb-4">${slide.subtitle}</p>
+            <div class="flex items-center gap-3">
+              <span class="bg-white text-slate-950 font-extrabold text-sm px-3.5 py-1.5 rounded-xl shadow-sm">${slide.price_tag}</span>
+              <button type="button" onclick="scrollToMenu()" class="text-xs sm:text-sm font-bold text-teal-300 hover:text-teal-200 hover:underline transition">Select Treatment &#8594;</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      dots.innerHTML = spotlightData.map((_, i) => `
+        <button type="button" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition-all duration-300 ${i === currentSlide ? 'bg-teal-400 w-7' : 'bg-white/50 w-2.5'}"></button>
+      `).join("");
+    }
+
+    function goToSlide(index) {
+      if (!spotlightData.length) return;
+      currentSlide = (index + spotlightData.length) % spotlightData.length;
+      renderSpotlight();
+    }
+
+    function scrollToMenu() {
+      const menuEl = document.getElementById("module-menu");
+      if (menuEl) {
+        menuEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderQtyControls(itemId) {
+      const key = String(itemId);
+      const qty = cart[key] || 0;
+      if (qty <= 0) {
+        return `
+          <button type="button" onclick="updateQty(${itemId}, 1)" class="bg-teal-50 hover:bg-gradient-to-r hover:from-teal-700 hover:to-cyan-700 text-teal-900 hover:text-white border border-teal-300 font-bold text-xs px-4 py-2 rounded-xl active:scale-95 transition">
+            + Select
+          </button>
+        `;
+      }
+      return `
+        <div class="flex items-center gap-1.5 bg-gradient-to-r from-teal-700 to-cyan-700 text-white rounded-xl px-2 py-1 shadow-sm">
+          <button type="button" onclick="updateQty(${itemId}, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg hover:bg-black/15 font-extrabold active:scale-90 transition">-</button>
+          <span class="text-xs font-extrabold min-w-[18px] text-center">${qty}</span>
+          <button type="button" onclick="updateQty(${itemId}, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-lg hover:bg-black/15 font-extrabold active:scale-90 transition">+</button>
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const categories = ["All", ...new Set(menuData.map(i => i.category).filter(Boolean))];
+      if (!categories.includes(activeCategory)) activeCategory = "All";
+
+      document.getElementById("category-tabs").innerHTML = categories.map(cat => `
+        <button type="button" onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+          class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap active:scale-95 transition ${activeCategory === cat ? 'bg-gradient-to-r from-teal-700 to-cyan-700 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:border-teal-300 hover:bg-teal-50/50'}">
+          ${cat}
+        </button>
+      `).join("");
+
+      const filtered = activeCategory === "All" ? menuData : menuData.filter(i => i.category === activeCategory);
+      document.getElementById("menu-grid").innerHTML = filtered.map((item, idx) => `
+        <div class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-4 shadow-sm card-clinic reveal-item" style="--stagger: ${Math.min(idx * 55, 280)}ms">
+          <div>
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-extrabold text-slate-900 text-base">${item.name}</span>
+              ${item.tag ? `<span class="text-[10px] font-bold bg-teal-100 text-teal-900 px-2 py-0.5 rounded-full">${item.tag}</span>` : ""}
+            </div>
+            <p class="text-xs text-slate-500 mb-2">${item.description || ""}</p>
+            <div class="font-extrabold text-teal-800 text-sm">₹${Number(item.price) || 0}</div>
+          </div>
+
+          <div class="flex-shrink-0">
+            ${renderQtyControls(item.id)}
+          </div>
+        </div>
+      `).join("");
+
+      setupScrollReveal();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderMenu();
+    }
+
+    function updateQty(id, delta) {
+      const key = String(id);
+      const itemExists = menuData.some(m => String(m.id) === key);
+      if (!itemExists) return;
+
+      const nextQty = (cart[key] || 0) + Number(delta);
+      if (nextQty <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = nextQty;
+      }
+      renderMenu();
+      updateOrderBar(true);
+    }
+
+    function syncOrderButtonState() {
+      const btn = document.getElementById("whatsapp-order-btn");
+      const label = document.getElementById("whatsapp-btn-label");
+      const arrow = document.getElementById("whatsapp-btn-arrow");
+
+      if (cooldownRemaining > 0) {
+        btn.disabled = true;
+        label.textContent = `Sent! Wait ${cooldownRemaining}s...`;
+        arrow.classList.add("hidden");
+      } else {
+        btn.disabled = false;
+        label.textContent = "Book on WhatsApp";
+        arrow.classList.remove("hidden");
+      }
+    }
+
+    function startButtonCooldown() {
+      const seconds = Math.max(0, Number(CLINIC_CONFIG.orderCooldownSeconds) || 0);
+      if (seconds <= 0) return;
+
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+      }
+      cooldownRemaining = seconds;
+      syncOrderButtonState();
+
+      cooldownTimer = setInterval(() => {
+        cooldownRemaining -= 1;
+        if (cooldownRemaining <= 0) {
+          cooldownRemaining = 0;
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+        }
+        syncOrderButtonState();
+      }, 1000);
+    }
+
+    function updateOrderBar(animatePop = false) {
+      const entries = Object.entries(cart);
+      const bar = document.getElementById("order-bar");
+      if (!entries.length) {
+        bar.classList.add("translate-y-full");
+        return;
+      }
+
+      let totalItems = 0;
+      let totalPrice = 0;
+      entries.forEach(([id, qty]) => {
+        const item = menuData.find(m => String(m.id) === String(id));
+        const cleanQty = Math.max(0, Number(qty) || 0);
+        if (item && cleanQty > 0) {
+          totalItems += cleanQty;
+          totalPrice += (Number(item.price) || 0) * cleanQty;
+        } else {
+          delete cart[id];
+        }
+      });
+
+      if (totalItems <= 0) {
+        bar.classList.add("translate-y-full");
+        return;
+      }
+
+      const countEl = document.getElementById("cart-count");
+      const totalEl = document.getElementById("cart-total");
+      countEl.textContent = totalItems;
+      totalEl.textContent = totalPrice;
+      if (animatePop) {
+        triggerPop(countEl);
+        triggerPop(totalEl);
+      }
+
+      syncOrderButtonState();
+      bar.classList.remove("translate-y-full");
+    }
+
+    function sendWhatsAppOrder() {
+      if (cooldownRemaining > 0) return;
+      const entries = Object.entries(cart);
+      if (!entries.length) return;
+
+      const lines = [`Hello ${CLINIC_CONFIG.businessName}! I'd like to request an appointment for:`, ""];
+      let total = 0;
+      let validCount = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = menuData.find(m => String(m.id) === String(id));
+        const cleanQty = Math.max(0, Number(qty) || 0);
+        if (item && cleanQty > 0) {
+          const price = Number(item.price) || 0;
+          const sub = price * cleanQty;
+          total += sub;
+          validCount += cleanQty;
+          lines.push(`• ${cleanQty}x ${item.name} — ₹${sub}`);
+        }
+      });
+
+      if (validCount <= 0) return;
+
+      lines.push("", `*Estimated Total: ₹${total}*`, "Please share available appointment slots!");
+      const url = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+      startButtonCooldown();
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function renderFeed() {
+      document.getElementById("feed-grid").innerHTML = feedData.map((post, idx) => `
+        <article class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-clinic reveal-item flex flex-col group" style="--stagger: ${idx * 80}ms">
+          <div class="overflow-hidden">
+            <img src="${post.image_url}" alt="Clinic update" class="img-zoom w-full h-48 object-cover" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold mb-2">
+                <span class="bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full font-bold">${post.tag || "Update"}</span>
+                <span>${post.date}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${post.caption}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      setupScrollReveal();
+    }
+
+    function renderTeam() {
+      document.getElementById("team-grid").innerHTML = CLINIC_CONFIG.team.map((member, idx) => `
+        <div class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200 p-5 shadow-sm card-clinic reveal-item text-center group" style="--stagger: ${idx * 80}ms">
+          <img src="${member.photo}" alt="${member.name}" class="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-teal-500 group-hover:scale-105 transition duration-300" />
+          <h3 class="font-extrabold text-slate-900 text-base">${member.name}</h3>
+          <div class="text-xs font-bold text-teal-800 mb-2">${member.role}</div>
+          <p class="text-xs text-slate-500 mb-3">${member.bio}</p>
+          <a href="https://instagram.com/${member.insta}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1 text-xs font-bold bg-slate-100 hover:bg-teal-50 text-slate-800 hover:text-teal-700 px-3.5 py-1.5 rounded-full transition">
+            📸 @${member.insta}
+          </a>
+        </div>
+      `).join("");
+
+      setupScrollReveal();
+    }
+
+    function startAutoSlide() {
+      if (autoSlideTimer) {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+      const ms = Number(CLINIC_CONFIG.autoSlideMs) || 0;
+      if (ms <= 0 || spotlightData.length <= 1) return;
+      autoSlideTimer = setInterval(() => {
+        if (activeTab === "home") {
+          goToSlide(currentSlide + 1);
+        }
+      }, ms);
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE APP
+    // =========================================================================
+    async function init() {
+      document.getElementById("top-review-btn").href = CLINIC_CONFIG.googleReviewUrl;
+      document.getElementById("main-review-btn").href = CLINIC_CONFIG.googleReviewUrl;
+      document.getElementById("footer-review-link").href = CLINIC_CONFIG.googleReviewUrl;
+      document.getElementById("footer-wa-link").href = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}`;
+      document.getElementById("biz-address").textContent = CLINIC_CONFIG.address;
+      document.getElementById("biz-hours").textContent = CLINIC_CONFIG.hours;
+
+      const [sheetSpotlight, sheetMenu, sheetFeed] = await Promise.all([
+        fetchSheetCSV(CLINIC_CONFIG.spotlightCsvUrl),
+        fetchSheetCSV(CLINIC_CONFIG.menuCsvUrl),
+        fetchSheetCSV(CLINIC_CONFIG.feedCsvUrl)
+      ]);
+      if (sheetSpotlight && sheetSpotlight.length) spotlightData = sheetSpotlight;
+      if (sheetMenu && sheetMenu.length) menuData = sheetMenu;
+      if (sheetFeed && sheetFeed.length) feedData = sheetFeed;
+
+      switchTab("home");
+      renderSpotlight();
+      renderMenu();
+      renderFeed();
+      renderTeam();
+      setupSpotlightTilt();
+      setupScrollReveal();
+      startAutoSlide();
+      updateScrollProgress();
+
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+      const spotlightBox = document.getElementById("spotlight-box");
+      spotlightBox.addEventListener("mouseenter", () => {
+        if (autoSlideTimer) clearInterval(autoSlideTimer);
+      });
+      spotlightBox.addEventListener("mouseleave", startAutoSlide);
+
+      document.getElementById("prev-slide").onclick = () => goToSlide(currentSlide - 1);
+      document.getElementById("next-slide").onclick = () => goToSlide(currentSlide + 1);
+      document.getElementById("whatsapp-order-btn").onclick = sendWhatsAppOrder;
+      document.getElementById("clear-cart-btn").onclick = () => {
+        Object.keys(cart).forEach(k => delete cart[k]);
+        renderMenu();
+        updateOrderBar(false);
+      };
+      document.getElementById("mobile-menu-btn").onclick = () => {
+        document.getElementById("mobile-nav").classList.toggle("hidden");
+      };
+
+      const modal = document.getElementById("owner-modal");
+      document.getElementById("owner-demo-btn").onclick = () => modal.classList.remove("hidden");
+      document.getElementById("close-modal-btn").onclick = () => modal.classList.add("hidden");
+      document.getElementById("demo-add-btn").onclick = () => {
+        const name = document.getElementById("demo-item-name").value.trim();
+        const price = Number(document.getElementById("demo-item-price").value);
+        const cat = document.getElementById("demo-item-cat").value.trim() || "Preventive Care";
+        if (!name || !Number.isFinite(price) || price <= 0) {
+          return alert("Enter a valid treatment name and fee!");
+        }
+        const uniqueId = Date.now() + Math.floor(Math.random() * 1000);
+        menuData.unshift({ id: uniqueId, category: cat, name, price, tag: "New", description: "Added live via Clinic Sheet Demo!" });
+        activeCategory = "All";
+        renderMenu();
+        modal.classList.add("hidden");
+        document.getElementById("demo-item-name").value = "";
+        document.getElementById("demo-item-price").value = "";
+        scrollToMenu();
+      };
+    }
+
+    init();
+  </script>
+</body>
+</html>
